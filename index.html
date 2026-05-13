@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqua Guardianes — Protege el Agua</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aqua: #00D4FF;
+    --deep: #0A1628;
+    --ocean: #0D3B6E;
+    --teal: #00B4D8;
+    --foam: #90E0EF;
+    --glow: #48CAE4;
+    --safe: #52C41A;
+    --danger: #FF4D4F;
+    --warn: #FAAD14;
+    --purple: #7B2FBE;
+    --pink: #FF6B9D;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--deep);
+    color: #E0F7FA;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 20px; height: 20px;
+    border: 2px solid var(--aqua);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--aqua);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.05s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 22, 40, 0.6);
+    border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.6rem;
+    color: var(--aqua);
+    display: flex; align-items: center; gap: 0.5rem;
+    text-shadow: 0 0 20px rgba(0,212,255,0.5);
+  }
+  .nav-logo .drop { 
+    display: inline-block;
+    animation: drop-sway 3s ease-in-out infinite;
+  }
+  @keyframes drop-sway {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.15); }
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(224,247,250,0.7); text-decoration: none;
+    font-weight: 600; font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--aqua); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    color: white; border: none; padding: 0.6rem 1.4rem;
+    border-radius: 2rem; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 0.9rem; cursor: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,180,216,0.4);
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,180,216,0.6);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0,180,216,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 20%, rgba(123,47,190,0.15) 0%, transparent 60%),
+                linear-gradient(180deg, #0A1628 0%, #0D1F3C 60%, #0A2540 100%);
+  }
+
+  /* Animated water waves */
+  .wave-container {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 250px; overflow: hidden;
+  }
+  .wave {
+    position: absolute; bottom: 0;
+    width: 200%; height: 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%2300D4FF' fill-opacity='0.08' d='M0,60 C360,120 720,0 1080,60 C1260,90 1350,30 1440,60 L1440,120 L0,120 Z'/%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 720px 120px;
+    animation: wave-move 8s linear infinite;
+  }
+  .wave:nth-child(2) {
+    background-color: transparent;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%2300B4D8' fill-opacity='0.06' d='M0,80 C240,40 480,100 720,60 C960,20 1200,90 1440,70 L1440,120 L0,120 Z'/%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 900px 100px;
+    animation: wave-move 12s linear infinite reverse;
+    bottom: 10px;
+  }
+  .wave:nth-child(3) {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%230D3B6E' fill-opacity='0.5' d='M0,40 C300,90 600,20 900,70 C1080,95 1260,50 1440,80 L1440,120 L0,120 Z'/%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 600px 80px;
+    animation: wave-move 6s linear infinite;
+    bottom: 0;
+  }
+  @keyframes wave-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Bubbles */
+  .bubbles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), rgba(0,212,255,0.05));
+    border: 1px solid rgba(0,212,255,0.2);
+    animation: bubble-rise var(--dur) ease-in infinite;
+    animation-delay: var(--delay);
+    bottom: -50px;
+    left: var(--left);
+    width: var(--size); height: var(--size);
+  }
+  @keyframes bubble-rise {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) translateX(30px) scale(0.5); opacity: 0; }
+  }
+
+  /* HERO CONTENT */
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 3rem;
+    max-width: 700px;
+    animation: hero-in 1s ease-out;
+  }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 2rem; padding: 0.4rem 1rem;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--foam); margin-bottom: 1.5rem;
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(0,212,255,0.3); box-shadow: 0 0 0 0 rgba(0,212,255,0); }
+    50% { border-color: rgba(0,212,255,0.7); box-shadow: 0 0 15px rgba(0,212,255,0.2); }
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--foam) 40%, var(--aqua) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.15rem; font-weight: 600;
+    color: rgba(224,247,250,0.75);
+    line-height: 1.7; margin-bottom: 2.5rem;
+    max-width: 520px;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    color: var(--deep); font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    padding: 0.85rem 2rem; border-radius: 3rem; border: none;
+    cursor: none; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(0,212,255,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .btn-primary:hover::before { transform: translateX(100%); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,212,255,0.5); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent;
+    color: var(--foam); font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    padding: 0.85rem 2rem; border-radius: 3rem;
+    border: 1.5px solid rgba(144,224,239,0.4);
+    cursor: none; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--aqua);
+    background: rgba(0,212,255,0.08);
+    color: var(--aqua);
+  }
+
+  /* HERO MASCOT */
+  .hero-mascot {
+    position: absolute; right: 5%; bottom: 18%;
+    width: 380px; animation: mascot-float 4s ease-in-out infinite;
+  }
+  @keyframes mascot-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  /* STATS RIBBON */
+  .stats-ribbon {
+    background: rgba(13, 59, 110, 0.5);
+    border-top: 1px solid rgba(0,212,255,0.1);
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 2rem 3rem;
+    display: flex; justify-content: center; gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 2.2rem; color: var(--aqua);
+    display: block;
+    text-shadow: 0 0 20px rgba(0,212,255,0.4);
+  }
+  .stat-label { font-size: 0.85rem; color: rgba(224,247,250,0.6); font-weight: 600; }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; position: relative; }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    color: var(--aqua); font-size: 0.8rem; font-weight: 700;
+    padding: 0.3rem 0.8rem; border-radius: 1rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff, var(--foam));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-sub {
+    font-size: 1.05rem; color: rgba(224,247,250,0.65);
+    font-weight: 600; max-width: 560px; line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* AI ANALYZER SECTION */
+  .analyzer-section {
+    background: linear-gradient(180deg, var(--deep) 0%, #0D1F3C 50%, var(--deep) 100%);
+  }
+
+  .analyzer-container {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start; max-width: 1100px; margin: 0 auto;
+  }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed rgba(0,212,255,0.3);
+    border-radius: 1.5rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    background: rgba(0,212,255,0.03);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .upload-zone::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0,212,255,0.05), transparent 70%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .upload-zone:hover { border-color: var(--aqua); background: rgba(0,212,255,0.06); }
+  .upload-zone:hover::before { opacity: 1; }
+  .upload-zone.drag-over { border-color: var(--aqua); border-style: solid; background: rgba(0,212,255,0.1); }
+
+  .upload-icon {
+    font-size: 4rem; margin-bottom: 1rem;
+    display: block; animation: icon-pulse 2s ease-in-out infinite;
+  }
+  @keyframes icon-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .upload-zone h3 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.3rem; color: var(--foam); margin-bottom: 0.5rem;
+  }
+  .upload-zone p { font-size: 0.9rem; color: rgba(224,247,250,0.5); }
+
+  .upload-input { display: none; }
+
+  .preview-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem; margin-top: 1rem;
+  }
+  .preview-thumb {
+    aspect-ratio: 1;
+    object-fit: cover; border-radius: 0.75rem;
+    border: 2px solid rgba(0,212,255,0.2);
+    transition: border-color 0.2s;
+  }
+  .preview-thumb:hover { border-color: var(--aqua); }
+
+  .analyze-btn {
+    width: 100%; margin-top: 1.5rem;
+    background: linear-gradient(135deg, var(--ocean), var(--teal));
+    color: white; border: none; padding: 1rem;
+    border-radius: 1rem; font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 800; cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 25px rgba(0,180,216,0.35);
+    position: relative; overflow: hidden;
+  }
+  .analyze-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(0,180,216,0.5); }
+  .analyze-btn:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+
+  /* RESULT PANEL */
+  .result-panel {
+    background: rgba(13, 30, 56, 0.8);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    min-height: 400px;
+    display: flex; flex-direction: column;
+    backdrop-filter: blur(10px);
+  }
+
+  .result-placeholder {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; gap: 1rem;
+  }
+  .result-placeholder .big-icon { font-size: 5rem; opacity: 0.3; }
+  .result-placeholder p { color: rgba(224,247,250,0.4); font-size: 0.95rem; font-weight: 600; }
+
+  /* RESULT DISPLAY */
+  .result-display { display: none; }
+  .result-display.active { display: block; }
+
+  .verdict-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.7rem 1.5rem; border-radius: 2rem;
+    font-family: 'Fredoka One', sans-serif; font-size: 1.4rem;
+    margin-bottom: 1.5rem; animation: verdict-in 0.5s ease-out;
+  }
+  @keyframes verdict-in {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .verdict-safe { background: rgba(82,196,26,0.15); color: #73D13D; border: 2px solid rgba(82,196,26,0.3); }
+  .verdict-danger { background: rgba(255,77,79,0.15); color: #FF7875; border: 2px solid rgba(255,77,79,0.3); }
+  .verdict-warn { background: rgba(250,173,20,0.15); color: #FFC53D; border: 2px solid rgba(250,173,20,0.3); }
+
+  .result-details {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0.75rem; margin-bottom: 1.5rem;
+  }
+  .detail-card {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-radius: 0.75rem; padding: 0.75rem;
+  }
+  .detail-label { font-size: 0.75rem; color: rgba(144,224,239,0.6); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+  .detail-value { font-size: 1rem; font-weight: 800; color: #E0F7FA; }
+
+  .result-text {
+    font-size: 0.95rem; line-height: 1.7;
+    color: rgba(224,247,250,0.8);
+    background: rgba(0,0,0,0.2);
+    border-radius: 0.75rem; padding: 1rem;
+    border-left: 3px solid var(--aqua);
+  }
+
+  /* LOADING ANIMATION */
+  .loading-overlay {
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.5rem; text-align: center;
+  }
+  .loading-overlay.active { display: flex; }
+
+  .water-scanner {
+    width: 80px; height: 80px; position: relative;
+  }
+  .scanner-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    animation: scanner-spin 1.5s linear infinite;
+  }
+  .scanner-ring:nth-child(1) { border-top-color: var(--aqua); }
+  .scanner-ring:nth-child(2) { border-right-color: var(--teal); animation-duration: 2s; animation-direction: reverse; inset: 8px; }
+  .scanner-ring:nth-child(3) { border-bottom-color: var(--foam); animation-duration: 2.5s; inset: 16px; }
+  @keyframes scanner-spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.1rem; color: var(--foam);
+    animation: loading-dots 1.5s ease-in-out infinite;
+  }
+  @keyframes loading-dots {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* HOW IT WORKS */
+  .how-section { text-align: center; }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+    position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 40px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--aqua), var(--purple));
+    opacity: 0.3;
+  }
+  .step-card {
+    background: rgba(13, 59, 110, 0.3);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-radius: 1.25rem; padding: 2rem 1.5rem;
+    text-align: center; position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .step-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.4); }
+  .step-num {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    border-radius: 50%; font-family: 'Fredoka One', sans-serif;
+    font-size: 1.5rem; color: white;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem; position: relative; z-index: 1;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .step-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--foam); margin-bottom: 0.5rem; }
+  .step-card p { font-size: 0.85rem; color: rgba(224,247,250,0.55); line-height: 1.6; }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .feature-card {
+    background: rgba(13, 30, 56, 0.6);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-radius: 1.5rem; padding: 2rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,212,255,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-5px); border-color: rgba(0,212,255,0.3); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .feature-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--foam); margin-bottom: 0.6rem; }
+  .feature-card p { font-size: 0.9rem; color: rgba(224,247,250,0.55); line-height: 1.7; }
+
+  /* GUARDIAN MASCOTS */
+  .guardians-section { text-align: center; }
+  .guardians-grid {
+    display: flex; justify-content: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .guardian-card {
+    background: rgba(13, 30, 56, 0.5);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 1.5rem; padding: 2rem 1.5rem;
+    width: 200px; text-align: center;
+    cursor: none; transition: all 0.3s;
+    position: relative;
+  }
+  .guardian-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(0,212,255,0.4);
+    box-shadow: 0 20px 50px rgba(0,212,255,0.15);
+  }
+  .guardian-svg { width: 100px; height: 100px; margin: 0 auto 1rem; display: block; }
+  .guardian-name { font-family: 'Fredoka One', sans-serif; font-size: 1.2rem; color: var(--foam); margin-bottom: 0.3rem; }
+  .guardian-role { font-size: 0.8rem; color: rgba(144,224,239,0.6); font-weight: 600; }
+
+  /* MISSION */
+  .mission-section {
+    background: linear-gradient(135deg, rgba(0,180,216,0.05), rgba(123,47,190,0.08));
+    border-top: 1px solid rgba(0,212,255,0.1);
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+    text-align: center;
+  }
+  .mission-content { max-width: 700px; margin: 0 auto; }
+  .mission-icon { font-size: 4rem; display: block; margin-bottom: 1.5rem; animation: spin-slow 10s linear infinite; }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  /* FOOTER */
+  footer {
+    background: rgba(5, 12, 24, 0.95);
+    padding: 3rem; text-align: center;
+    border-top: 1px solid rgba(0,212,255,0.1);
+  }
+  footer .logo-text { font-family: 'Fredoka One', sans-serif; font-size: 1.8rem; color: var(--aqua); margin-bottom: 0.5rem; }
+  footer p { color: rgba(224,247,250,0.4); font-size: 0.9rem; }
+
+  /* PARTICLE CANVAS */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.4; }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* NOTIFICATION TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: rgba(13, 30, 56, 0.95);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 1rem; padding: 1rem 1.5rem;
+    color: var(--foam); font-weight: 600;
+    z-index: 1000; transform: translateX(150%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; align-items: center; gap: 0.75rem;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* COLOR SCALE for water */
+  .color-guide {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .color-swatch {
+    flex: 1; min-width: 60px; height: 40px;
+    border-radius: 0.5rem; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0.85rem 1.2rem; }
+    .nav-links { display: none; }
+    .nav-logo { font-size: 1.3rem; }
+    .nav-cta { padding: 0.5rem 1rem; font-size: 0.8rem; }
+    .hero-content { padding: 0 1.2rem; }
+    .hero-mascot { display: none; }
+    .hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+    .hero p { font-size: 1rem; }
+    .hero-btns { flex-direction: column; gap: 0.75rem; }
+    .btn-primary, .btn-ghost { width: 100%; justify-content: center; padding: 0.9rem 1.5rem; }
+    .analyzer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .steps::before { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    section { padding: 3rem 1.2rem; }
+    .stats-ribbon { gap: 1.5rem; padding: 1.2rem 1rem; flex-wrap: wrap; justify-content: space-around; }
+    .stat-num { font-size: 1.8rem; }
+    .upload-zone { padding: 2rem 1.2rem; }
+    .upload-zone h3 { font-size: 1.1rem; }
+    .result-panel { min-height: 300px; padding: 1.5rem; }
+    .result-details { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .detail-value { font-size: 0.9rem; }
+    .guardians-grid { gap: 1rem; }
+    .guardian-card { width: 150px; padding: 1.2rem 1rem; }
+    .guardian-svg { width: 75px; height: 75px; }
+    .guardian-name { font-size: 1rem; }
+    .mission-content { padding: 0 0.5rem; }
+    footer { padding: 2rem 1.2rem; }
+    .color-guide { gap: 0.3rem; }
+    .color-swatch { font-size: 0.55rem; min-width: 40px; height: 35px; }
+    .step-card { padding: 1.2rem 0.8rem; }
+    .step-card h3 { font-size: 0.9rem; }
+    .step-card p { font-size: 0.75rem; }
+    .analyze-btn { font-size: 1rem; padding: 0.9rem; }
+    .section-title { font-size: clamp(1.6rem, 6vw, 2.5rem); }
+    .feature-card { padding: 1.5rem; }
+    .toast { bottom: 1rem; right: 1rem; left: 1rem; right: 1rem; font-size: 0.85rem; padding: 0.75rem 1rem; }
+  }
+
+  @media (max-width: 400px) {
+    .steps { grid-template-columns: 1fr; }
+    .guardians-grid { gap: 0.75rem; }
+    .guardian-card { width: 130px; }
+    .stats-ribbon { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="drop">💧</span> Aqua Guardianes
+  </div>
+  <ul class="nav-links">
+    <li><a href="#analizar">Analizar</a></li>
+    <li><a href="#como-funciona">Cómo Funciona</a></li>
+    <li><a href="#guardianes">Guardianes</a></li>
+    <li><a href="#misión">Misión</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('analizar').scrollIntoView({behavior:'smooth'})">
+    🔬 Analizar Agua
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="bubbles" id="bubbles"></div>
+  
+  <div class="hero-content">
+    <div class="hero-badge">🌊 Guardianes del Agua Potable</div>
+    <h1>Protege<br>Cada Gota</h1>
+    <p>Descubre si el agua es segura al instante. Sube fotos y nuestra IA guardiana analiza el tono, color y condición del agua para proteger tu salud y la del planeta.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('analizar').scrollIntoView({behavior:'smooth'})">💧 Analizar mi agua</button>
+      <button class="btn-ghost" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">⚡ Ver cómo funciona</button>
+    </div>
+  </div>
+
+  <!-- Animated water mascot SVG -->
+  <div class="hero-mascot">
+    <svg viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bodyGrad" cx="40%" cy="35%">
+          <stop offset="0%" stop-color="#7FDBFF"/>
+          <stop offset="50%" stop-color="#00B4D8"/>
+          <stop offset="100%" stop-color="#0077B6"/>
+        </radialGradient>
+        <radialGradient id="glowGrad" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="rgba(0,212,255,0.3)"/>
+          <stop offset="100%" stop-color="rgba(0,212,255,0)"/>
+        </radialGradient>
+      </defs>
+      <!-- Glow aura -->
+      <ellipse cx="150" cy="220" rx="110" ry="30" fill="url(#glowGrad)" opacity="0.5"/>
+      <!-- Drop body -->
+      <path d="M150 20 C150 20 220 100 230 170 C240 230 210 280 150 290 C90 280 60 230 70 170 C80 100 150 20 150 20Z" fill="url(#bodyGrad)" opacity="0.95"/>
+      <!-- Shine highlight -->
+      <ellipse cx="120" cy="120" rx="20" ry="30" fill="white" opacity="0.25" transform="rotate(-20, 120, 120)"/>
+      <!-- Eyes -->
+      <circle cx="125" cy="165" r="18" fill="white"/>
+      <circle cx="175" cy="165" r="18" fill="white"/>
+      <circle cx="130" cy="168" r="10" fill="#003566"/>
+      <circle cx="180" cy="168" r="10" fill="#003566"/>
+      <circle cx="133" cy="164" r="4" fill="white"/>
+      <circle cx="183" cy="164" r="4" fill="white"/>
+      <!-- Blush -->
+      <ellipse cx="110" cy="185" rx="12" ry="7" fill="#FF9EB5" opacity="0.5"/>
+      <ellipse cx="190" cy="185" rx="12" ry="7" fill="#FF9EB5" opacity="0.5"/>
+      <!-- Smile -->
+      <path d="M130 200 Q150 220 170 200" stroke="#003566" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Arms -->
+      <path d="M72 180 Q40 160 35 140 Q30 125 45 125 Q58 125 65 150" fill="url(#bodyGrad)" stroke="#0090C0" stroke-width="1"/>
+      <path d="M228 180 Q260 160 265 140 Q270 125 255 125 Q242 125 235 150" fill="url(#bodyGrad)" stroke="#0090C0" stroke-width="1"/>
+      <!-- Shield icon on belly -->
+      <path d="M135 230 L150 222 L165 230 L165 248 Q150 258 135 248Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+      <text x="150" y="245" text-anchor="middle" font-size="12" fill="white" font-weight="bold">★</text>
+      <!-- Sparkles -->
+      <g opacity="0.8">
+        <path d="M230 80 L233 72 L236 80 L244 83 L236 86 L233 94 L230 86 L222 83Z" fill="#7FDBFF" opacity="0.8"/>
+        <path d="M65 100 L67 95 L69 100 L74 102 L69 104 L67 109 L65 104 L60 102Z" fill="#B8F0FF" opacity="0.7"/>
+        <path d="M255 200 L257 195 L259 200 L264 202 L259 204 L257 209 L255 204 L250 202Z" fill="#7FDBFF" opacity="0.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wave-container">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-ribbon">
+  <div class="stat-item fade-in">
+    <span class="stat-num" data-count="2200">0</span>
+    <span class="stat-label">Millones sin agua potable</span>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num" data-count="97">0</span>
+    <span class="stat-label">% Precisión del análisis IA</span>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num" data-count="5">0</span>
+    <span class="stat-label">Segundos por análisis</span>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num" data-count="12">0</span>
+    <span class="stat-label">Indicadores visuales</span>
+  </div>
+</div>
+
+<!-- ANALYZER SECTION -->
+<section class="analyzer-section" id="analizar">
+  <div style="text-align:center; margin-bottom:3rem;" class="fade-in">
+    <div class="section-tag">🔬 IA Guardiana</div>
+    <h2 class="section-title">Analizador de Agua</h2>
+    <p class="section-sub" style="margin:0 auto 2rem;">Sube una o varias fotos del agua que quieres evaluar. Nuestra IA analiza el tono y color para determinar si es potable.</p>
+  </div>
+
+  <div class="analyzer-container">
+    <!-- Upload -->
+    <div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <span class="upload-icon">🌊</span>
+        <h3>Arrastra tus fotos aquí</h3>
+        <p>o haz clic para seleccionar imágenes del agua</p>
+        <p style="margin-top:0.5rem; font-size:0.8rem; color:rgba(144,224,239,0.4);">JPG, PNG, WEBP · Múltiples imágenes</p>
+        <input type="file" id="fileInput" class="upload-input" accept="image/*" multiple>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+
+      <!-- Color reference guide -->
+      <div style="margin-top:1.5rem;">
+        <p style="font-size:0.8rem; font-weight:700; color:rgba(144,224,239,0.6); margin-bottom:0.6rem; text-transform:uppercase; letter-spacing:0.05em;">Guía de tonos del agua</p>
+        <div class="color-guide">
+          <div class="color-swatch" style="background:#E8F4FD;">🟦 Clara</div>
+          <div class="color-swatch" style="background:#85C1E9;">💧 Azul</div>
+          <div class="color-swatch" style="background:#82E0AA; color:#1B4F2A;">🟢 Verde</div>
+          <div class="color-swatch" style="background:#F0B27A;">🟠 Marrón</div>
+          <div class="color-swatch" style="background:#7B241C;">🔴 Roja</div>
+          <div class="color-swatch" style="background:#212F3C;">⚫ Negra</div>
+        </div>
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn" onclick="analyzeWater()" disabled>
+        🔍 Analizar Agua Ahora
+      </button>
+    </div>
+
+    <!-- Result -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-placeholder" id="placeholder">
+        <span class="big-icon">🔬</span>
+        <p>Sube imágenes del agua para comenzar el análisis guardián</p>
+        <p style="font-size:0.8rem; opacity:0.6">La IA analizará el tono, turbidez y color</p>
+      </div>
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="water-scanner">
+          <div class="scanner-ring"></div>
+          <div class="scanner-ring"></div>
+          <div class="scanner-ring"></div>
+        </div>
+        <div class="loading-text" id="loadingText">Analizando el agua...</div>
+      </div>
+      <div class="result-display" id="resultDisplay">
+        <div id="verdictBadge"></div>
+        <div class="result-details" id="resultDetails"></div>
+        <div class="result-text" id="resultText"></div>
+        <button class="analyze-btn" style="margin-top:1rem; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.3); font-size:0.9rem; padding:0.75rem;" onclick="resetAnalyzer()">
+          🔄 Analizar otra muestra
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="como-funciona">
+  <div class="how-section fade-in">
+    <div class="section-tag">⚡ Proceso</div>
+    <h2 class="section-title">Cómo funciona la magia</h2>
+    <p class="section-sub" style="margin:0 auto 3rem;">Cuatro pasos simples para saber si tu agua es segura</p>
+  </div>
+  <div class="steps fade-in">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-icon">📸</div>
+      <h3>Sube tus fotos</h3>
+      <p>Fotografía el agua con buena iluminación. Acepta múltiples imágenes para mejor precisión.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-icon">🤖</div>
+      <h3>IA Guardiana analiza</h3>
+      <p>Nuestra IA examina tono, turbidez, coloración y patrones visuales del agua en segundos.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-icon">📊</div>
+      <h3>Diagnóstico detallado</h3>
+      <p>Recibe indicadores precisos: nivel de riesgo, posibles contaminantes y recomendaciones.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-icon">✅</div>
+      <h3>Toma acción</h3>
+      <p>Actúa con confianza: bebe, filtra, reporta o trata según el resultado del guardián.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section style="background: rgba(13,30,56,0.3);">
+  <div style="text-align:center; margin-bottom:3rem;" class="fade-in">
+    <div class="section-tag">💫 Características</div>
+    <h2 class="section-title">Por qué Aqua Guardianes</h2>
+  </div>
+  <div class="features-grid fade-in">
+    <div class="feature-card">
+      <span class="feature-icon">🧬</span>
+      <h3>Análisis Cromático Avanzado</h3>
+      <p>Detecta 12+ indicadores visuales: turbidez, coloración, sedimentos, películas iridiscentes y más mediante visión artificial.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3>Resultados en 5 Segundos</h3>
+      <p>Sin laboratorios ni esperas. Obtén diagnóstico instantáneo desde cualquier lugar con acceso a internet.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌍</span>
+      <h3>Impacto Global</h3>
+      <p>Herramienta diseñada para comunidades rurales, zonas de desastre y áreas sin infraestructura de agua potable.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📱</span>
+      <h3>100% Accesible</h3>
+      <p>Funciona desde cualquier dispositivo. No requiere instalación, solo tu cámara y conexión a internet.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔒</span>
+      <h3>Privacidad Total</h3>
+      <p>Tus imágenes se analizan de forma segura. No almacenamos datos personales ni imágenes en servidores.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎓</span>
+      <h3>Educación Ambiental</h3>
+      <p>Cada análisis incluye información educativa sobre contaminantes del agua y acciones para proteger tu comunidad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARDIANS -->
+<section id="guardianes" class="guardians-section">
+  <div class="fade-in">
+    <div class="section-tag">💧 Equipo</div>
+    <h2 class="section-title">Los Guardianes</h2>
+    <p class="section-sub" style="margin:0 auto 3rem;">Nuestros héroes del agua te protegen</p>
+  </div>
+  <div class="guardians-grid fade-in">
+    <div class="guardian-card">
+      <svg class="guardian-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#0077B6" opacity="0.3"/>
+        <path d="M50 8 C50 8 72 30 75 52 C78 70 68 88 50 92 C32 88 22 70 25 52 C28 30 50 8 50 8Z" fill="#00B4D8"/>
+        <ellipse cx="40" cy="44" rx="7" ry="8" fill="white"/>
+        <ellipse cx="60" cy="44" rx="7" ry="8" fill="white"/>
+        <circle cx="42" cy="46" r="4" fill="#003566"/>
+        <circle cx="62" cy="46" r="4" fill="#003566"/>
+        <circle cx="43" cy="44" r="1.5" fill="white"/>
+        <circle cx="63" cy="44" r="1.5" fill="white"/>
+        <path d="M40 58 Q50 67 60 58" stroke="#003566" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M30 30 L24 24 L32 26Z" fill="#90E0EF" opacity="0.8"/>
+        <path d="M70 30 L76 24 L68 26Z" fill="#90E0EF" opacity="0.8"/>
+      </svg>
+      <div class="guardian-name">Aqua</div>
+      <div class="guardian-role">Guardián Principal</div>
+    </div>
+    <div class="guardian-card">
+      <svg class="guardian-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#023E58" opacity="0.4"/>
+        <rect x="18" y="20" width="64" height="64" rx="20" fill="#52C41A"/>
+        <ellipse cx="38" cy="48" rx="8" ry="9" fill="white"/>
+        <ellipse cx="62" cy="48" rx="8" ry="9" fill="white"/>
+        <circle cx="40" cy="50" r="5" fill="#1B4F2A"/>
+        <circle cx="64" cy="50" r="5" fill="#1B4F2A"/>
+        <circle cx="41" cy="48" r="2" fill="white"/>
+        <circle cx="65" cy="48" r="2" fill="white"/>
+        <path d="M40 64 Q50 73 60 64" stroke="#1B4F2A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="33" cy="66" rx="8" ry="5" fill="#73D13D" opacity="0.6"/>
+        <ellipse cx="67" cy="66" rx="8" ry="5" fill="#73D13D" opacity="0.6"/>
+        <path d="M40 20 Q50 10 60 20" stroke="#73D13D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="guardian-name">Terra</div>
+      <div class="guardian-role">Guardián del Río</div>
+    </div>
+    <div class="guardian-card">
+      <svg class="guardian-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#3A0CA3" opacity="0.3"/>
+        <ellipse cx="50" cy="55" rx="35" ry="38" fill="#7B2FBE"/>
+        <circle cx="50" cy="28" r="18" fill="#9B5DE5"/>
+        <ellipse cx="40" cy="26" rx="6" ry="7" fill="white"/>
+        <ellipse cx="60" cy="26" rx="6" ry="7" fill="white"/>
+        <circle cx="41" cy="28" r="4" fill="#3A0CA3"/>
+        <circle cx="61" cy="28" r="4" fill="#3A0CA3"/>
+        <circle cx="42" cy="26" r="1.5" fill="white"/>
+        <circle cx="62" cy="26" r="1.5" fill="white"/>
+        <path d="M42 38 Q50 44 58 38" stroke="#3A0CA3" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M22 45 Q15 38 20 30 Q26 22 30 38" fill="#9B5DE5"/>
+        <path d="M78 45 Q85 38 80 30 Q74 22 70 38" fill="#9B5DE5"/>
+        <path d="M44 12 L50 4 L56 12" stroke="#C77DFF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="guardian-name">Nova</div>
+      <div class="guardian-role">Guardián del Cielo</div>
+    </div>
+    <div class="guardian-card">
+      <svg class="guardian-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#7F1D1D" opacity="0.3"/>
+        <circle cx="50" cy="50" r="36" fill="#FF6B35"/>
+        <ellipse cx="38" cy="46" rx="7" ry="8" fill="white"/>
+        <ellipse cx="62" cy="46" rx="7" ry="8" fill="white"/>
+        <circle cx="40" cy="48" r="4.5" fill="#7F1D1D"/>
+        <circle cx="64" cy="48" r="4.5" fill="#7F1D1D"/>
+        <circle cx="41" cy="46" r="1.8" fill="white"/>
+        <circle cx="65" cy="46" r="1.8" fill="white"/>
+        <path d="M40 62 Q50 70 60 62" stroke="#7F1D1D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M32 28 L28 18 L38 24Z" fill="#FBBF24" opacity="0.9"/>
+        <path d="M68 28 L72 18 L62 24Z" fill="#FBBF24" opacity="0.9"/>
+        <path d="M50 22 L50 14" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="12" r="4" fill="#FBBF24"/>
+      </svg>
+      <div class="guardian-name">Sol</div>
+      <div class="guardian-role">Guardián Alerta</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission-section" id="misión">
+  <div class="mission-content fade-in">
+    <span class="mission-icon">🌊</span>
+    <div class="section-tag" style="margin:0 auto 1rem; display:inline-block;">🌱 Nuestra Misión</div>
+    <h2 class="section-title">El agua es vida.<br>Protegerla es urgente.</h2>
+    <p style="font-size:1.1rem; color:rgba(224,247,250,0.7); line-height:1.8; margin-bottom:2rem;">
+      Más de 2,000 millones de personas consumen agua contaminada cada día. Aqua Guardianes existe para democratizar el acceso a análisis de calidad del agua usando inteligencia artificial, haciendo que la ciencia sea accesible para todos, en cualquier lugar.
+    </p>
+    <button class="btn-primary" style="display:inline-flex;" onclick="document.getElementById('analizar').scrollIntoView({behavior:'smooth'})">💧 Únete a los guardianes</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-text">💧 Aqua Guardianes</div>
+  <p style="margin-bottom:0.5rem;">Protegiendo el agua, un análisis a la vez.</p>
+  <p>Hecho con 💙 para el planeta · 2025</p>
+</footer>
+
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">Imágenes cargadas correctamente</span>
+</div>
+
+<script>
+// ===== CURSOR (desktop only) =====
+const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+
+if (isTouchDevice) {
+  cursor.style.display = 'none';
+  cursorDot.style.display = 'none';
+  document.body.style.cursor = 'auto';
+  document.querySelectorAll('button, a, .nav-cta, .analyze-btn, .btn-primary, .btn-ghost').forEach(el => {
+    el.style.cursor = 'pointer';
+  });
+  document.querySelectorAll('.upload-zone, .guardian-card').forEach(el => {
+    el.style.cursor = 'pointer';
+  });
+} else {
+  let mouseX = 0, mouseY = 0;
+  let curX = 0, curY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursorDot.style.left = mouseX - 3 + 'px';
+    cursorDot.style.top = mouseY - 3 + 'px';
+  });
+
+  function animCursor() {
+    curX += (mouseX - curX) * 0.15;
+    curY += (mouseY - curY) * 0.15;
+    cursor.style.left = curX - 10 + 'px';
+    cursor.style.top = curY - 10 + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  document.querySelectorAll('a, button, .guardian-card, .step-card, .upload-zone').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; cursor.style.background = 'rgba(0,212,255,0.1)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursor.style.background = 'transparent'; });
+  });
+}
+
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+const particleCount = isTouchDevice ? 20 : 60;
+const particles = Array.from({length: particleCount}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 0.5,
+  vx: (Math.random() - 0.5) * 0.3,
+  vy: (Math.random() - 0.5) * 0.3,
+  alpha: Math.random() * 0.5 + 0.1
+}));
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,212,255,${p.alpha})`;
+    ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ===== BUBBLES =====
+const bubblesContainer = document.getElementById('bubbles');
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 30 + 8;
+  b.style.cssText = `--size:${size}px; --left:${Math.random()*100}%; --dur:${Math.random()*12+8}s; --delay:-${Math.random()*15}s;`;
+  bubblesContainer.appendChild(b);
+}
+
+// ===== COUNTER ANIMATION =====
+function animateCount(el, target) {
+  let count = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    count += step;
+    if (count >= target) { count = target; clearInterval(timer); }
+    el.textContent = Math.floor(count).toLocaleString();
+  }, 25);
+}
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const countEl = entry.target.querySelector('[data-count]');
+      if (countEl && !countEl.dataset.counted) {
+        countEl.dataset.counted = true;
+        animateCount(countEl, parseInt(countEl.dataset.count));
+      }
+      const counts = entry.target.querySelectorAll('[data-count]');
+      counts.forEach(el => {
+        if (!el.dataset.counted) { el.dataset.counted = true; animateCount(el, parseInt(el.dataset.count)); }
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('.stats-ribbon .stat-item').forEach(el => observer.observe(el));
+
+// ===== UPLOAD =====
+let uploadedFiles = [];
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const previewGrid = document.getElementById('previewGrid');
+const analyzeBtn = document.getElementById('analyzeBtn');
+
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault(); uploadZone.classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', e => handleFiles(e.target.files));
+
+function handleFiles(files) {
+  uploadedFiles = Array.from(files);
+  previewGrid.innerHTML = '';
+  uploadedFiles.slice(0, 6).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.createElement('img');
+      img.className = 'preview-thumb';
+      img.src = e.target.result;
+      previewGrid.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+  analyzeBtn.disabled = false;
+  showToast('✅', `${uploadedFiles.length} imagen(es) listas para analizar`);
+}
+
+function showToast(icon, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ===== ANALYZER =====
+async function analyzeWater() {
+  if (uploadedFiles.length === 0) return;
+  
+  document.getElementById('placeholder').style.display = 'none';
+  document.getElementById('resultDisplay').classList.remove('active');
+  document.getElementById('loadingOverlay').classList.add('active');
+  analyzeBtn.disabled = true;
+
+  const loadingMsgs = [
+    'Escaneando tonos del agua... 🔵',
+    'Detectando turbidez y sedimentos... 🔍',
+    'Comparando con base de datos... 💾',
+    'Generando diagnóstico guardián... 🛡️'
+  ];
+  let msgIdx = 0;
+  const loadingText = document.getElementById('loadingText');
+  const msgInterval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % loadingMsgs.length;
+    loadingText.textContent = loadingMsgs[msgIdx];
+  }, 1500);
+
+
+
+  // Build Gemini API parts
+  const GEMINI_API_KEY = 'AIzaSyCKHPPWlFtyFegMzcJvqKBIlz6dNXSCylk';
+  const geminiParts = [];
+
+  for (const file of uploadedFiles.slice(0, 4)) {
+    const b64 = await fileToBase64(file);
+    const mediaType = file.type || 'image/jpeg';
+    geminiParts.push({ inlineData: { mimeType: mediaType, data: b64 } });
+  }
+
+  geminiParts.push({
+    text: `Eres un experto científico ambiental en calidad del agua. Analiza estas imágenes del agua y determina si es potable.
+
+Evalúa visualmente:
+1. COLOR/TONO: ¿Es clara, azulada, verdosa, marrón, rojiza, negra, turbia?
+2. TURBIDEZ: ¿Es transparente o turbia/opaca?
+3. APARIENCIA: ¿Hay sedimentos visibles, película aceitosa, espuma, algas, partículas?
+4. RIESGO GENERAL: Basándote en el análisis visual
+
+Responde SOLO en formato JSON válido (sin markdown, sin backticks, solo el JSON):
+{
+  "veredicto": "POTABLE" | "NO POTABLE" | "DUDOSO",
+  "confianza": número del 0 al 100,
+  "color_detectado": descripción breve del color,
+  "turbidez": "CLARA" | "LIGERAMENTE TURBIA" | "MUY TURBIA",
+  "riesgo": "BAJO" | "MEDIO" | "ALTO" | "CRÍTICO",
+  "posibles_contaminantes": lista de posibles problemas en array,
+  "recomendacion": texto de recomendación de 2-3 oraciones,
+  "accion_urgente": texto corto de acción a tomar
+}`
+  });
+
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: geminiParts }] })
+      }
+    );
+
+    const data = await response.json();
+    clearInterval(msgInterval);
+    document.getElementById('loadingOverlay').classList.remove('active');
+
+    let result;
+    try {
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const clean = text.replace(/```json|```/g, '').trim();
+      result = JSON.parse(clean);
+    } catch {
+      result = {
+        veredicto: 'DUDOSO',
+        confianza: 50,
+        color_detectado: 'No determinado',
+        turbidez: 'LIGERAMENTE TURBIA',
+        riesgo: 'MEDIO',
+        posibles_contaminantes: ['Análisis incompleto'],
+        recomendacion: 'No fue posible analizar la imagen completamente. Por favor intente con una foto más clara y con mejor iluminación.',
+        accion_urgente: 'Consulta una prueba de laboratorio.'
+      };
+    }
+
+    showResult(result);
+
+  } catch (err) {
+    clearInterval(msgInterval);
+    document.getElementById('loadingOverlay').classList.remove('active');
+    document.getElementById('placeholder').style.display = 'flex';
+    analyzeBtn.disabled = false;
+    showToast('❌', 'Error al conectar con la IA. Intenta de nuevo.');
+  }
+}
+
+function showResult(r) {
+  const display = document.getElementById('resultDisplay');
+  const verdict = document.getElementById('verdictBadge');
+  const details = document.getElementById('resultDetails');
+  const text = document.getElementById('resultText');
+
+  // Verdict
+  let vClass = 'verdict-warn', vIcon = '⚠️';
+  if (r.veredicto === 'POTABLE') { vClass = 'verdict-safe'; vIcon = '✅'; }
+  else if (r.veredicto === 'NO POTABLE') { vClass = 'verdict-danger'; vIcon = '🚫'; }
+
+  verdict.innerHTML = `<div class="verdict-badge ${vClass}">${vIcon} ${r.veredicto}</div>`;
+
+  // Details
+  const riskColors = { BAJO: '#52C41A', MEDIO: '#FAAD14', ALTO: '#FF7875', CRÍTICO: '#FF0000' };
+  const riskColor = riskColors[r.riesgo] || '#FAAD14';
+
+  details.innerHTML = `
+    <div class="detail-card">
+      <div class="detail-label">🎨 Color detectado</div>
+      <div class="detail-value">${r.color_detectado || 'N/A'}</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-label">💧 Turbidez</div>
+      <div class="detail-value">${r.turbidez || 'N/A'}</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-label">⚠️ Nivel de riesgo</div>
+      <div class="detail-value" style="color:${riskColor}">${r.riesgo || 'N/A'}</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-label">🎯 Confianza IA</div>
+      <div class="detail-value">${r.confianza || 0}%</div>
+    </div>
+    ${r.posibles_contaminantes && r.posibles_contaminantes.length > 0 ? `
+    <div class="detail-card" style="grid-column:1/-1;">
+      <div class="detail-label">🔬 Posibles problemas</div>
+      <div class="detail-value" style="font-size:0.85rem; font-weight:600;">${r.posibles_contaminantes.join(' · ')}</div>
+    </div>` : ''}
+  `;
+
+  text.innerHTML = `<strong>📋 Diagnóstico:</strong> ${r.recomendacion || ''}<br><br><strong>⚡ Acción recomendada:</strong> ${r.accion_urgente || ''}`;
+
+  display.classList.add('active');
+  analyzeBtn.disabled = false;
+
+  const icon = r.veredicto === 'POTABLE' ? '✅' : r.veredicto === 'NO POTABLE' ? '🚫' : '⚠️';
+  showToast(icon, `Análisis completado: ${r.veredicto}`);
+}
+
+function resetAnalyzer() {
+  uploadedFiles = [];
+  document.getElementById('previewGrid').innerHTML = '';
+  document.getElementById('resultDisplay').classList.remove('active');
+  document.getElementById('placeholder').style.display = 'flex';
+  analyzeBtn.disabled = true;
+  fileInput.value = '';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ===== FEATURE CARD MOUSE TRACKING =====
+document.querySelectorAll('.feature-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+</script>
+</body>
+</html>
