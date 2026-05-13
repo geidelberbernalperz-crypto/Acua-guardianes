@@ -357,12 +357,14 @@
   .preview-grid {
     display: grid; grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem; margin-top: 1rem;
+    width: 100%; max-width: 100%;
   }
   .preview-thumb {
     aspect-ratio: 1;
     object-fit: cover; border-radius: 0.75rem;
     border: 2px solid rgba(0,212,255,0.2);
     transition: border-color 0.2s;
+    width: 100%; max-width: 100%; display: block;
   }
   .preview-thumb:hover { border-color: var(--aqua); }
 
@@ -776,13 +778,13 @@
     <!-- Upload -->
     <div>
       <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
-        <span class="upload-icon">🌊</span>
-        <h3>Arrastra tus fotos aquí</h3>
-        <p>o haz clic para seleccionar imágenes del agua</p>
+        <span class="upload-icon" id="uploadIcon">🌊</span>
+        <h3 id="uploadTitle">Arrastra tus fotos aquí</h3>
+        <p id="uploadSubtitle">o haz clic para seleccionar imágenes del agua</p>
         <p style="margin-top:0.5rem; font-size:0.8rem; color:rgba(144,224,239,0.4);">JPG, PNG, WEBP · Múltiples imágenes</p>
         <input type="file" id="fileInput" class="upload-input" accept="image/*" multiple>
-        <div class="preview-grid" id="previewGrid"></div>
       </div>
+      <div id="previewGrid" class="preview-grid" style="display:none; margin-top:1rem;"></div>
 
       <!-- Color reference guide -->
       <div style="margin-top:1.5rem;">
@@ -1146,6 +1148,8 @@ fileInput.addEventListener('change', e => handleFiles(e.target.files));
 function handleFiles(files) {
   uploadedFiles = Array.from(files);
   previewGrid.innerHTML = '';
+  previewGrid.style.display = 'none';
+
   uploadedFiles.slice(0, 6).forEach(file => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -1153,9 +1157,19 @@ function handleFiles(files) {
       img.className = 'preview-thumb';
       img.src = e.target.result;
       previewGrid.appendChild(img);
+      previewGrid.style.display = 'grid';
     };
     reader.readAsDataURL(file);
   });
+
+  // Update upload zone to compact state
+  const icon = document.getElementById('uploadIcon');
+  const title = document.getElementById('uploadTitle');
+  const subtitle = document.getElementById('uploadSubtitle');
+  if (icon) icon.style.fontSize = '2rem';
+  if (title) title.textContent = `✅ ${uploadedFiles.length} imagen(es) cargada(s)`;
+  if (subtitle) subtitle.textContent = 'Haz clic para cambiar las imágenes';
+
   analyzeBtn.disabled = false;
   showToast('✅', `${uploadedFiles.length} imagen(es) listas para analizar`);
 }
@@ -1319,7 +1333,15 @@ function showResult(r) {
 
 function resetAnalyzer() {
   uploadedFiles = [];
-  document.getElementById('previewGrid').innerHTML = '';
+  const previewGridEl = document.getElementById('previewGrid');
+  previewGridEl.innerHTML = '';
+  previewGridEl.style.display = 'none';
+  const icon = document.getElementById('uploadIcon');
+  const title = document.getElementById('uploadTitle');
+  const subtitle = document.getElementById('uploadSubtitle');
+  if (icon) { icon.style.fontSize = '4rem'; }
+  if (title) title.textContent = 'Arrastra tus fotos aquí';
+  if (subtitle) subtitle.textContent = 'o haz clic para seleccionar imágenes del agua';
   document.getElementById('resultDisplay').classList.remove('active');
   document.getElementById('placeholder').style.display = 'flex';
   analyzeBtn.disabled = true;
